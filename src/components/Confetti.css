@@ -1,0 +1,135 @@
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.confetti-particle {
+  position: absolute;
+  background-color: #f00;
+  top: -20px;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(var(--x-start, 0), var(--y-start, -20px)) rotate(var(--r-start, 0deg));
+    opacity: var(--o-start, 0);
+  }
+  10% {
+    opacity: var(--o-peak, 1);
+  }
+  100% {
+    transform: translate(var(--x-end, 0), var(--y-end, 110vh)) rotate(var(--r-end, 1080deg));
+    opacity: var(--o-end, 0);
+  }
+}
+
+.confetti-particle:nth-child(7n) { background-color: #ff3385; } 
+.confetti-particle:nth-child(7n + 1) { background-color: #ffdd00; } 
+.confetti-particle:nth-child(7n + 2) { background-color: #33ccff; } 
+.confetti-particle:nth-child(7n + 3) { background-color: #66ff33; } 
+.confetti-particle:nth-child(7n + 4) { background-color: #ff6600; } 
+.confetti-particle:nth-child(7n + 5) { background-color: #cc33ff; } 
+.confetti-particle:nth-child(7n + 6) { background-color: #ffffff; }
+
+.confetti-particle:nth-child(5n) { width: 8px; height: 8px; border-radius: 50%; }
+.confetti-particle:nth-child(5n + 1) { width: 12px; height: 6px; border-radius: 2px; } 
+.confetti-particle:nth-child(5n + 2) { width: 10px; height: 10px; border-radius: 0; }
+.confetti-particle:nth-child(5n + 3) { width: 6px; height: 12px; border-radius: 2px; } 
+.confetti-particle:nth-child(5n + 4) { width: 14px; height: 14px; border-radius: 50%; }
+
+.confetti-particle {
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-duration: calc(4s + var(--animation-offset, 0s));
+    animation-delay: calc(var(--index) * 0.05s);
+}
+
+.confetti-particle:nth-child(10n) { 
+    --x-start: 10vw; --x-end: 80vw; 
+    --y-start: -5vh; --y-end: 100vh;
+    --r-start: 0deg; --r-end: 720deg;
+    --animation-offset: 0s;
+    animation-duration: 4.5s;
+    animation-delay: 0s;
+}
+.confetti-particle:nth-child(10n + 1) { 
+    --x-start: 90vw; --x-end: 20vw; 
+    --y-start: -10vh; --y-end: 115vh;
+    --r-start: 30deg; --r-end: 900deg;
+    --animation-offset: 0.5s;
+    animation-duration: 5s;
+    animation-delay: 0.2s;
+}
+.confetti-particle:nth-child(10n + 2) { 
+    --x-start: 30vw; --x-end: 60vw; 
+    --y-start: -15vh; --y-end: 105vh;
+    --r-start: 60deg; --r-end: 1080deg;
+    --animation-offset: 1s;
+    animation-duration: 5.5s;
+    animation-delay: 0.4s;
+}
+.confetti-particle:nth-child(10n + 3) { 
+    --x-start: 50vw; --x-end: 10vw; 
+    --y-start: -8vh; --y-end: 120vh;
+    --r-start: 90deg; --r-end: 600deg;
+    --animation-offset: 1.5s;
+    animation-duration: 6s;
+    animation-delay: 0.6s;
+}
+.confetti-particle:nth-child(10n + 4) { 
+    --x-start: 20vw; --x-end: 90vw; 
+    --y-start: -2vh; --y-end: 110vh;
+    --r-start: 120deg; --r-end: 1200deg;
+    --animation-offset: 2s;
+    animation-duration: 6.5s;
+    animation-delay: 0.8s;
+}
+.confetti-particle:nth-child(10n + 5) { 
+    --x-start: 70vw; --x-end: 40vw; 
+    --y-start: -12vh; --y-end: 108vh;
+    --r-start: 150deg; --r-end: 840deg;
+    --animation-offset: 2.5s;
+    animation-duration: 7s;
+    animation-delay: 1s;
+}
+.confetti-particle:nth-child(10n + 6) { 
+    --x-start: 0vw; --x-end: 70vw; 
+    --y-start: -7vh; --y-end: 112vh;
+    --r-start: 180deg; --r-end: 960deg;
+    --animation-offset: 3s;
+    animation-duration: 7.5s;
+    animation-delay: 1.2s;
+}
+.confetti-particle:nth-child(10n + 7) { 
+    --x-start: 40vw; --x-end: 0vw; 
+    --y-start: -18vh; --y-end: 118vh;
+    --r-start: 210deg; --r-end: 780deg;
+    --animation-offset: 3.5s;
+    animation-duration: 8s;
+    animation-delay: 1.4s;
+}
+.confetti-particle:nth-child(10n + 8) { 
+    --x-start: 60vw; --x-end: 30vw; 
+    --y-start: -3vh; --y-end: 103vh;
+    --r-start: 240deg; --r-end: 1020deg;
+    --animation-offset: 4s;
+    animation-duration: 8.5s;
+    animation-delay: 1.6s;
+}
+.confetti-particle:nth-child(10n + 9) { 
+    --x-start: 80vw; --x-end: 50vw; 
+    --y-start: -9vh; --y-end: 116vh;
+    --r-start: 270deg; --r-end: 660deg;
+    --animation-offset: 4.5s;
+    animation-duration: 9s;
+    animation-delay: 1.8s;
+}

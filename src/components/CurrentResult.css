@@ -1,0 +1,120 @@
+.current-draw-section {
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: radial-gradient(circle at top right, #22d3ee33, #020617cc 70%);
+  border: 1px solid rgba(148, 163, 184, 0.7);
+}
+
+.current-draw-section h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.ticket-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  min-height: 56px;
+}
+
+.ticket-ball {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, #fed7aa, #f97316);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111827;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 16px 30px rgba(248, 113, 113, 0.7),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); 
+  overflow: hidden;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.ticket-ball::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10px;
+  right: 10px;
+  height: 15px;
+  border-radius: 20px / 10px;
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0)
+  );
+  transform: rotate(-15deg);
+}
+
+.ticket-ball.shuffling {
+  animation: shuffle-vibrate 0.1s linear infinite;
+}
+
+@keyframes shuffle-vibrate {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.ticket-number {
+  position: relative;
+  z-index: 1;
+}
+
+.ticket-glow {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at top, #ffffffaa, transparent 60%);
+  opacity: 0.7;
+}
+
+.placeholder-text,
+.shuffling-text {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.current-draw-section.drawing {
+  animation: pulse 1s infinite; /* Faster pulse */
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
